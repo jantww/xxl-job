@@ -1,0 +1,17 @@
+### basic
+spring:
+  application:
+    name: xxl-job-admin
+  profiles:
+    active: ${PROFILES:native}
+  cloud:
+    config:
+      uri: ${CONFIG_SERVER:http://localhost:8888}
+      fail-fast: true
+
+encrypt:
+  # encrypted key from env or using default:
+  key: ${SPRING_ENCRYPT_KEY:SecretKey4CryptoExchange}
+mybatis:
+  configuration:
+    local-cache-scope: ${LOCAL_CACHE_SCOPE:STATEMENT}
